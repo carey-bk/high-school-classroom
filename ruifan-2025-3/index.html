@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2025 睿凡精品-3｜互动课件</title>
+<style>
+:root{--ink:#232747;--muted:#5b6178;--paper:#f1f2f8;--white:#fff;--line:#dce0ec;--purple:#5545ad;--pale:#eeebfd;--navy:#25234e;--good:#17654c;--good-bg:#e4f3eb;--bad:#9a4629;--bad-bg:#fff0e7;--font:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.65}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.5}
+a{color:var(--purple)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #7d66dc;outline-offset:3px}
+[hidden]{display:none!important}
+.shell{max-width:1260px;padding-inline:36px;margin:auto}
+.hero{background:var(--navy);color:white;border-bottom:5px solid #a69be9}
+.mast{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #504c79;padding:14px 0;font-size:.86rem;color:#eeeafd}
+.mast a{color:inherit;text-underline-offset:4px}
+.hero-main{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:32px;align-items:center;padding:34px 0 36px}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(2rem,4.15vw,3.65rem);letter-spacing:-.055em;line-height:1.18;margin-bottom:13px;font-weight:780}
+.hero-main p{color:#e1def3;margin:0}
+.meter{border-left:1px solid #615983;padding-left:25px}
+.meter-line{display:flex;justify-content:space-between;align-items:baseline;color:#e7e3fc;font-size:.9rem}
+.meter-line strong{font-size:1.45rem;color:white;font-variant-numeric:tabular-nums}
+progress{width:100%;height:7px;appearance:none;border:0;border-radius:9px;overflow:hidden;background:#555075;color:#c8bcff;display:block;margin:8px 0 11px}
+progress::-webkit-progress-bar{background:#555075}
+progress::-webkit-progress-value{background:#c8bcff}
+progress::-moz-progress-bar{background:#c8bcff}
+.meter a{color:#eeeaff;text-underline-offset:4px;font-size:.86rem}
+.layout{display:grid;grid-template-columns:255px minmax(0,1fr);gap:23px;align-items:start;padding-top:26px;padding-bottom:38px}
+.rail,.exercise{background:var(--white);border:1px solid var(--line);border-radius:15px}
+.rail{position:sticky;top:16px;padding:19px 17px 15px}
+.rail h2{font-size:1.05rem;margin:0 0 13px}
+.rail h3{display:flex;justify-content:space-between;align-items:baseline;font-size:.82rem;margin:0 0 7px}
+.rail h3 span{font-size:.74rem;font-weight:500;color:var(--muted)}
+.rail section+section{margin-top:13px;padding-top:12px;border-top:1px solid #e9eaf2}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.tiles button{padding:0;min-height:32px;background:#f5f5fa;border:1px solid transparent;border-radius:6px;color:var(--ink);font-variant-numeric:tabular-nums;font-size:.83rem}
+.tiles button:hover{border-color:#a69be9}
+.tiles button[data-state="draft"]{background:var(--pale);color:var(--purple)}
+.tiles button[data-state="correct"]{background:var(--good-bg);color:var(--good)}
+.tiles button[data-state="review"]{background:var(--bad-bg);color:var(--bad)}
+.tiles button[aria-current="true"]{border-color:var(--purple);box-shadow:inset 0 0 0 1px var(--purple);font-weight:750}
+.legend{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0 0;font-size:.72rem;color:var(--muted)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;background:#ccc3f7}
+.dot.good{background:#469c7f}.dot.bad{background:#d4805d}
+.exercise{overflow:hidden}
+.question{padding:clamp(20px,4vw,40px)}
+.strap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.85rem}
+.strap strong{font-weight:700;color:var(--purple)}
+.strap span{white-space:nowrap}
+h2.question-title{margin:20px 0 15px;font-size:clamp(1.2rem,2.35vw,1.65rem);line-height:1.55;letter-spacing:-.025em}
+.stem{color:var(--ink);margin-bottom:16px;font-size:1rem}
+.case{margin:15px 0 0;background:#f5f4fc;border-left:3px solid #a69be9;padding:9px 13px;border-radius:0 7px 7px 0}
+.case summary{cursor:pointer;font-size:.88rem;font-weight:680;color:var(--navy)}
+.case p{font-size:.88rem;white-space:pre-line;margin:7px 0 2px}
+.options{border:0;margin:0;padding:0;display:grid;gap:9px}
+.option{display:flex;align-items:center;gap:12px;padding:11px 13px;border:1px solid var(--line);border-radius:8px;cursor:pointer;min-height:52px}
+.option:hover{border-color:#aaa0de;background:#fcfbff}
+.option:has(input:checked){border-color:#7767ca;background:var(--pale)}
+.option.correct{border-color:#77b39c;background:var(--good-bg)}
+.option.missed{border-color:#d69f88;background:var(--bad-bg)}
+.option input{accent-color:var(--purple);margin:0;width:17px;height:17px;flex:none}
+.option .letter{font-weight:750;color:var(--purple);width:21px;flex:none}
+pre{overflow:auto;background:#f0eef9;border:1px solid #e3dff1;border-radius:9px;padding:15px 17px;font-size:.93rem;line-height:1.6;margin:0 0 17px;tab-size:4}
+code{font-family:"SFMono-Regular",Consolas,ui-monospace,monospace}
+.blank-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:11px}
+.blank{display:grid;gap:5px;color:var(--muted);font-size:.85rem;font-weight:600}
+input[type="text"],input[type="number"],select{min-width:0;width:100%;padding:8px 10px;border:1px solid #c9cde0;background:white;border-radius:7px;color:var(--ink)}
+.blank input{font: .95rem "SFMono-Regular",Consolas,ui-monospace,monospace}
+.blank input[data-mark="yes"]{border-color:#77b39c;background:var(--good-bg)}
+.blank input[data-mark="no"]{border-color:#d69f88;background:var(--bad-bg)}
+.actions{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding:13px clamp(20px,4vw,40px);background:#fafafe;border-top:1px solid var(--line)}
+.actions div,.sheet-help,.sheet-actions,.dialog-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{min-height:40px;padding:7px 14px;background:white;border:1px solid #ccd0e2;border-radius:8px;color:var(--ink);font-weight:650;font-size:.88rem}
+.btn:not(:disabled):hover{background:#f3f0fd}
+.btn.primary{background:var(--purple);border-color:var(--purple);color:white}
+.btn.primary:not(:disabled):hover{background:#473598}
+.btn.linklike{border-color:transparent;background:transparent;color:var(--purple)}
+.btn.small{min-height:34px;padding:5px 10px;font-size:.8rem}
+.feedback{border:1px solid #d9d3f2;background:#f8f6ff;border-radius:10px;padding:15px 17px;margin-top:19px}
+.feedback header{display:flex;justify-content:space-between;gap:9px;align-items:baseline;margin-bottom:5px}
+.feedback h3{font-size:1rem;margin:0}
+.feedback .award{font-variant-numeric:tabular-nums;font-weight:750;color:var(--purple)}
+.feedback p{margin:6px 0 0;font-size:.94rem}
+.feedback ol{margin:6px 0;padding-left:1.6rem;font-size:.9rem}
+.feedback .sol{font-weight:650}
+.status{margin-top:9px;margin-bottom:0;color:var(--bad);font-size:.88rem;min-height:0}
+.status:empty{display:none}
+.sheet-help{justify-content:space-between;font-size:.82rem;color:var(--muted);margin-bottom:8px}
+.sheet-scroll{overflow:auto;border:1px solid #ccd7d5;border-radius:8px;margin-bottom:12px}
+.sheet{width:100%;border-collapse:collapse;font-size:.82rem;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.sheet th,.sheet td{border-bottom:1px solid #dce5e3;border-right:1px solid #dce5e3;padding:5px 9px}
+.sheet tr:last-child td,.sheet tr:last-child th{border-bottom:0}
+.sheet th:last-child,.sheet td:last-child{border-right:0}
+.sheet thead th{background:#e2eeea;color:#28594f;text-align:center}
+.sheet tbody th{background:#f2f7f5;color:#375e57;text-align:center}
+.sheet .labels td,.sheet .sum td{font-weight:700;background:#f2f7f5}
+.sheet td.formula{color:#18634d;background:#edf7f2;font-weight:700}
+.sheet-ctrl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}
+.sheet-ctrl label{font-size:.8rem;color:var(--muted);display:grid;gap:4px}
+.filter{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+dialog{width:min(540px,calc(100vw - 30px));border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 15px 55px #23274733;color:var(--ink)}
+dialog::backdrop{background:#25234e88}
+dialog h2{margin:0 0 12px}
+dialog p{margin:0 0 10px}
+dialog ul{padding:0;list-style:none;margin:0 0 15px;border-top:1px solid var(--line)}
+dialog li{padding:7px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.dialog-actions{justify-content:flex-end}
+dialog button[data-action="reset"]{margin-right:auto}
+.page-foot{color:var(--muted);font-size:.8rem;padding-bottom:21px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:850px){.shell{padding-inline:20px}.layout{grid-template-columns:205px minmax(0,1fr);gap:15px}.rail{padding-inline:12px}.hero-main{grid-template-columns:minmax(0,1fr) 180px;gap:17px}}
+@media(max-width:640px){.shell{padding-inline:13px}.hero-main{grid-template-columns:1fr;padding:24px 0;gap:17px}.meter{border-left:0;border-top:1px solid #615983;padding:9px 0 0}.mast{padding:9px 0}.layout{grid-template-columns:1fr;padding-top:14px;gap:14px}.rail{position:static;order:2;padding:14px}.rail section+section{margin-top:10px}.tiles{grid-template-columns:repeat(8,minmax(0,1fr))}.question{padding:17px}.actions{padding:12px 15px;gap:9px}.btn{padding-inline:9px}.sheet-ctrl{grid-template-columns:1fr}.option{padding-inline:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="shell">
+    <div class="mast"><a href="../index.html">高中课堂</a><a href="#index">题目索引</a></div>
+    <div class="hero-main">
+      <div><h1>2025 睿凡精品-3</h1><p>25 道单选、3 道操作、1 道综合题 <span aria-hidden="true">／</span> 满分 100</p></div>
+      <div class="meter">
+        <div class="meter-line"><span>已作答</span><strong id="progress-count">0 / 35</strong></div>
+        <progress id="progress-bar" max="35" value="0" aria-label="已作答题数"></progress>
+        <button class="btn small" data-action="summary">查看得分</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="shell layout">
+  <nav class="rail" id="index" aria-label="题目索引"><h2>题目索引</h2><div id="tiles"></div><p class="legend"><span><i class="dot"></i>待判</span><span><i class="dot good"></i>正确</span><span><i class="dot bad"></i>待订正</span></p></nav>
+  <article class="exercise" aria-label="当前题目">
+    <div class="question" id="question"></div>
+    <div class="actions" id="actions"></div>
+  </article>
+</main>
+<footer class="shell page-foot">综合题按 7 小问计进度。作答记录保存在当前浏览器。</footer>
+<dialog id="summary" aria-labelledby="summary-title"><h2 id="summary-title">练习得分</h2><div id="summary-content"></div><div class="dialog-actions"><button class="btn linklike" data-action="reset">清空作答</button><button class="btn" data-action="check-all">判定已作答</button><button class="btn primary" data-action="close-summary">继续练习</button></div></dialog>
+<script>
+'use strict';
+const items = [{"id": "a1", "group": 0, "type": "single", "points": 2, "stem": "使用密码可以有效保护数据，下列选项说法正确的是（ ）。", "options": {"A": "恺撒密码是一种非对称加密技术", "B": "密码长度越长越容易被破解", "C": "为了便于记忆，可以使用电话号码作为自己常用密码", "D": "尽量使用由字母、数字和特殊字符组成的密码"}, "answer": "D", "explain": "电话号码容易被猜到。题中 D 给出的组合更合适，实际设置账号口令时还应保证足够长，并为不同账号使用不同口令。"}, {"id": "a2", "group": 0, "type": "single", "points": 2, "stem": "下列生活中的常见行为可能带来信息安全风险的是（ ）。", "options": {"A": "在实体火锅店扫码领取餐费打折优惠券", "B": "点击短信提示中“购买的物品附赠礼物”的链接", "C": "在公共场所不使用无验证的 Wi-Fi 信号", "D": "把旧手机恢复出厂设置并删除所有数据后再出售"}, "answer": "B", "explain": "来历未核实的“赠礼”短信链接可能是钓鱼入口。遇到这类消息，应从购物平台的官方入口核对。"}, {"id": "a3", "group": 0, "type": "single", "points": 2, "stem": "以下指标中，可以作为衡量密码强度的是（ ）。", "options": {"A": "计算机性能", "B": "用户特征", "C": "算法保密性", "D": "密钥长度"}, "answer": "D", "explain": "题目谈的是加密密钥。在相同算法和条件下，密钥长度是衡量强度的指标之一。上一题所说的登录口令属于另一个概念。"}, {"id": "a4", "group": 0, "type": "single", "points": 2, "stem": "为了对数据进行安全保护，下列选项可作为身份验证依据的是（ ）。 ①短信验证码 ②手势密码 ③回答三个常识问题 ④使用人脸识别", "options": {"A": "①②④", "B": "②③④", "C": "①②③", "D": "①③④"}, "answer": "A", "explain": "短信验证码可验证是否掌握相应设备或号码，手势密码可验证用户知道的秘密，人脸可验证生物特征。常识题的答案人人都可能知道。"}, {"id": "a5", "group": 0, "type": "single", "points": 2, "stem": "下列关于 WPS 表格的叙述，不正确的是（ ）。", "options": {"A": "一个 WPS 表格工作簿只能有三张工作表", "B": "SUM 函数可以进行求和运算", "C": "D3 表示 D 列第 3 行的单元格地址", "D": "数据透视表是一种可以将大量数据进行快速汇总及建立交叉列表的交互式表格"}, "answer": "A", "explain": "一个工作簿可以包含多张工作表。D3 的字母表示列，数字表示行。SUM 用于求和，数据透视表用于汇总。"}, {"id": "a6", "group": 0, "type": "single", "points": 2, "stem": "下列关于信息的说法，正确的是（ ）。", "options": {"A": "信息是可以传递的", "B": "信息可以不依附于某种载体而存在", "C": "信息是一成不变的", "D": "信息的价值对于所有人来说都是一样的"}, "answer": "A", "explain": "同一消息可以通过文字、语音等载体传递。信息会更新，价值也随接收者和情境变化。"}, {"id": "a7", "group": 0, "type": "single", "points": 2, "stem": "下列属于计算机输入设备的是（ ）。", "options": {"A": "打印机", "B": "音箱", "C": "鼠标", "D": "绘图仪"}, "answer": "C", "explain": "从数据流向判断：鼠标把操作送入计算机。打印机、音箱和绘图仪把结果输出给人。"}, {"id": "a8", "group": 0, "type": "single", "points": 2, "stem": "下列不属于数据的是（ ）。", "options": {"A": "电子手表上的时间", "B": "测量体温的温度计", "C": "一段鸟叫声的音频", "D": "一张二维码截图"}, "answer": "B", "explain": "温度计是测量工具，温度计显示的温度值才是数据。时间数值、音频和截图都可以作为数据记录。"}, {"id": "a9", "group": 0, "type": "single", "points": 2, "stem": "用红外线遥控器打开风扇的工作过程包括以下几个基本步骤，正确的排序是（ ）。 ①发射红外线 ②整形放大 ③接收红外线 ④开关控制 ⑤马达转动", "options": {"A": "①②③④⑤", "B": "①③②④⑤", "C": "④①③②⑤", "D": "①②④⑤③"}, "answer": "B", "explain": "先发射，再接收。接收到的信号经过整形放大，控制电路开关，最后驱动马达转动。"}, {"id": "a10", "group": 0, "type": "single", "points": 2, "stem": "算法必须具备的特征是（ ）。", "options": {"A": "使用高级编程语言实现", "B": "包含至少一个循环结构", "C": "有穷性", "D": "图形化输出"}, "answer": "C", "explain": "有穷性要求算法在有限步骤内结束。算法也可用自然语言或流程图描述，顺序结构本身即可完成一些任务。"}, {"id": "a11", "group": 0, "type": "single", "points": 2, "stem": "如下图所示，借助智能软件可以帮助我们识别植物。这里运用了人工智能技术中的（ ）。", "options": {"A": "人脸识别", "B": "手写识别", "C": "图像识别", "D": "语音识别"}, "answer": "C", "explain": "软件根据植物外观辨认种类，识别的对象是图像内容。本题复盘页未显示原配图。"}, {"id": "a12", "group": 0, "type": "single", "points": 2, "stem": "下列均属于操作系统软件的是（ ）。", "options": {"A": "Linux、Windows 10", "B": "微信、macOS", "C": "抖音、Wps", "D": "钉钉、iOS"}, "answer": "A", "explain": "Linux、Windows 10、macOS 和 iOS 都属于操作系统。微信、抖音、WPS、钉钉属于应用软件，只有 A 的两项都是操作系统。"}, {"id": "a13", "group": 0, "type": "single", "points": 2, "stem": "某班级有 n 人，若用枚举法查找班级中“身高最高的同学”，最少需要比较的次数是（ ）。", "options": {"A": "1 次", "B": "n−1 次", "C": "n 次", "D": "n+1 次"}, "answer": "B", "explain": "先把第 1 个同学作为当前最高值，再让其余 n−1 人各比较一次。举例，4 个人只需比较 3 次。"}, {"id": "a14", "group": 0, "type": "single", "points": 2, "stem": "下列 Python 程序不符合算法特征中的（ ）。", "options": {"A": "确定性", "B": "有穷性", "C": "可执行性", "D": "有效性"}, "answer": "D", "explain": "按平台判分选 D。原题的 print(i) 在循环体内，while 0 的条件为假，所以程序没有输出。平台解析所写的“输出 6”对应将 print(i) 移到循环外的代码。课堂可直接对照两种缩进。", "code": "i=6\nwhile 0:\n    i-=1\n    print(i)"}, {"id": "a15", "group": 0, "type": "single", "points": 2, "stem": "域名系统是因特网的命名方案，下列表示域名的是（ ）。", "options": {"A": "222.187.200.222", "B": "sina@sina.com.cn", "C": "www.cctv.com", "D": "js@163.com"}, "answer": "C", "explain": "222.187.200.222 是 IPv4 地址。带 @ 的两项是邮箱地址。www.cctv.com 是域名。"}, {"id": "a16", "group": 0, "type": "single", "points": 2, "stem": "自动门在有人靠近时会自动开启，离开后自动关闭，这一功能主要利用的传感器是（ ）。", "options": {"A": "加速度传感器", "B": "红外传感器", "C": "压力传感器", "D": "温度传感器"}, "answer": "B", "explain": "这道题的自动门用红外传感器检测人员靠近。可以让学生说出“感知人员 → 控制器判断 → 门机动作”的过程。"}, {"id": "a17", "group": 0, "type": "single", "points": 2, "stem": "软件盗版是指未经授权对软件进行复制、仿制、使用或生产。下列不属于软件盗版的是（ ）。", "options": {"A": "最终用户盗版", "B": "盗版软件光盘", "C": "Internet 在线软件盗版", "D": "使用试用版软件"}, "answer": "D", "explain": "试用版由权利人授权在规定范围内使用。判断是否盗版时，先看有无授权及是否遵守授权条件。"}, {"id": "a18", "group": 0, "type": "single", "points": 2, "stem": "手机相册会按照人物、风景、美食等自动分类，主要依赖（ ）。", "options": {"A": "语音识别", "B": "图像识别", "C": "机器翻译", "D": "专家系统"}, "answer": "B", "explain": "人物、风景、美食都是图像中的内容类别，因此相册分类依赖图像识别。"}, {"id": "a19", "group": 0, "type": "single", "points": 2, "stem": "在 Python 中常用的绘图工具模块是（ ）。", "options": {"A": "math", "B": "random", "C": "matplotlib", "D": "numpy"}, "answer": "C", "explain": "matplotlib 用于绘图。math 提供数学函数，random 提供随机功能，NumPy 主要用于数组和数值计算。"}, {"id": "a20", "group": 0, "type": "single", "points": 2, "stem": "在 WPS 表格中，若要对建立的图表进行修改，下列选项中，正确的是（ ）。", "options": {"A": "先修改工作表的数据，再对图表做相应的修改", "B": "先修改图表中的数据系列值，再对工作表中相关数据进行修改", "C": "工作表的数据和相应的图表是关联的，只要对源工作表的数据修改，图表就会自动更新", "D": "当在图表中删除了某个数据系列值，则工作表中相关数据也被删除"}, "answer": "C", "explain": "图表引用工作表的数据源。更改图表所引用的数值，图表会随之更新。删掉图表中的系列不会删除工作表中的原始数据。"}, {"id": "a21", "group": 0, "type": "single", "points": 2, "stem": "一段音频的参数为“44.1KHz，32 位，单声道，8 秒”，该音频的采样频率为（ ）。", "options": {"A": "44.1KHz", "B": "32 位", "C": "单声道", "D": "8 秒"}, "answer": "A", "explain": "采样频率表示每秒采样次数，单位是 Hz。44.1 kHz 表示每秒约 44,100 次采样。32 位描述量化位深。"}, {"id": "a22", "group": 0, "type": "single", "points": 2, "stem": "入住酒店时，如果想使用酒店的无线 Wi-Fi，正确的做法是（ ）。", "options": {"A": "打开手机找寻与酒店名称相似的无线 ID 连接", "B": "通过扫描其他旅客手机分享的 Wi-Fi 二维码获取网络连接密码", "C": "询问酒店工作人员无线网的连接方式，并在其指导下连接 Wi-Fi", "D": "使用无线网破解软件上网"}, "answer": "C", "explain": "酒店工作人员可以确认官方网络名称和连接方式。同名或近似名称的热点也可能由他人设置。"}, {"id": "a23", "group": 0, "type": "single", "points": 2, "stem": "将计算机网络划分为广域网、城域网和局域网的依据是（ ）。", "options": {"A": "网络接入的计算机数量", "B": "网络接入的计算机类型", "C": "网络的拓扑结构", "D": "网络覆盖的范围"}, "answer": "D", "explain": "局域网、城域网和广域网主要按网络覆盖的地理范围区分，设备数量并不能单独决定类别。"}, {"id": "a24", "group": 0, "type": "single", "points": 2, "stem": "运行以下 Python 程序段，输出结果是（ ）。", "options": {"A": "YES", "B": "True", "C": "NO", "D": "False"}, "answer": "C", "explain": "14 > 5 为真，5 > 6 为假。and 要求两个条件都为真，所以执行 else，实际打印字符串 NO。", "code": "a,b,c=14,5,6 #a、b、c分别赋值\nif a>b and b>c:\n    print(\"YES\")\nelse:\n    print(\"NO\")"}, {"id": "a25", "group": 0, "type": "single", "points": 2, "stem": "我们可以通过手机中的“运动健康”小程序连接智能手环查看自己的运动步数、心率等数据，该环节发挥主要作用的设备是（ ）。", "options": {"A": "传感器", "B": "计算机网络", "C": "电子标签", "D": "人工智能"}, "answer": "A", "explain": "步数和心率的原始数据由手环中的传感器采集。通信把采集到的数据传到手机。"}, {"id": "b1", "group": 1, "type": "code", "points": 10, "title": "交换两数", "stem": "输入 a、b 两个整数，如果 a 为大数，则进行交换，然后分别输出大数、小数的值。请在序号处填写正确的代码，且不改变原程序的结构，并把序号删除，调试完成后保存文件。", "code": "a = int(input(\"请输入a:\"))\nb = int(input(\"请输入b:\"))\nif ①: #如果a为大数\n    a,b=b,a\nprint(\"大数是\",②,\"小数是\",③)", "answer": "a > b，b，a", "explain": "先判断 a 是否比 b 大。若成立则交换，执行到 print 时 b 是较大值，a 是较小值。用 (30, 5)、(5, 30)、(7, 7) 试着口算三次。", "blanks": 3}, {"id": "b2", "group": 1, "type": "code", "points": 10, "title": "月花费", "stem": "打开考生文件夹，请填空完善该程序，实现功能：输入一个月中每天的花费金额，最后计算总开支和日均花费。请在序号处填写正确的代码，且不改变原程序的结构，并把序号删除，调试完成后保存文件。", "code": "total = ①\ndays = int(input(\"这个月有多少天？\"))\nfor i in range(②):\n    ex= float(input(f\"第{i+1}天的花费：\"))\n    total += ③\nave=④\nprint(\"月总开支：\",total,\"元\")\nprint(\"日均花费：\",ave,\"元\")", "answer": "0，days，ex，total / days", "explain": "total 从 0 开始。range(days) 执行 days 次，每次加入当日 ex，最后在循环外除以天数。输入 3 天的 10、20、30 元，总额为 60 元，日均 20 元。", "blanks": 4}, {"id": "b3", "group": 1, "type": "sheet", "points": 10, "title": "家用电器统计表", "stem": "参照 G2、B6 补全“按部门总计”和“按品名汇总”，然后按部门代号升序排序，筛选出部门总计高于 800 的记录。", "answer": "部门 1（833）和部门 3（855）", "explain": "G2 的 SUM(B2:F2) 向下填充到 G5，B6 的 SUM(B2:B5) 向右填充到 F6。排序范围为带表头的 A1:G5，第 6 行汇总保留。使用“大于 800”的数字筛选后，只保留部门 1 和 3。"}, {"id": "c1", "group": 2, "type": "fill", "title": "智慧健康服务系统", "points": 4, "stem": "跌倒检测陀螺仪属于物联网 ①____ 层设备，烟雾报警器的作用是 ②____（选填：输入/处理/输出）异常信息。", "answer": ["感知", "输出"], "explain": "陀螺仪采集跌倒相关数据，属于感知层。这里问的是烟雾报警器发出警报的环节，因此填输出。"}, {"id": "c2", "group": 2, "type": "fill", "title": "智慧健康服务系统", "points": 2, "stem": "家属 APP 需输入动态验证码登录，这属于信息安全中的 ____ 机制。（选填：身份认证/数据加密）", "answer": ["身份认证"], "explain": "动态验证码帮助系统核验登录者身份。加密的作用是保护数据内容。"}, {"id": "c3", "group": 2, "type": "single", "title": "智慧健康服务系统", "points": 3, "stem": "餐厅部署人脸识别系统的核心目的是（ ）。", "answer": "B", "explain": "人脸识别用于确认就餐者身份。问题问的是识别系统的核心目的。", "options": {"A": "统计菜品消耗量", "B": "自动验证老人身份", "C": "监测餐厅温湿度", "D": "播放背景音乐"}}, {"id": "c4", "group": 2, "type": "multi", "title": "智慧健康服务系统", "points": 3, "stem": "系统曾出现过部分老人用药记录被泄露，可能的原因有（ ）。（多选）", "answer": "ABD", "explain": "A、B、D 都可能使数据暴露。电量不足会影响采集或上传，题干没有给出它导致记录泄露的机制。", "options": {"A": "未启用数据加密", "B": "防火墙未更新", "C": "手环电池电量不足", "D": "服务器遭病毒攻击"}}, {"id": "c5", "group": 2, "type": "multi", "title": "智慧健康服务系统", "points": 3, "stem": "为便于家属查看数据，机构希望为该系统配套开发手机 APP。为确保所有家属手机都能使用，开发的 APP 应适用于哪些操作系统（ ）。（多选）", "answer": "ACD", "explain": "题目列举的是常见手机平台，按卷面选 iOS、Android、HarmonyOS。", "options": {"A": "IOS", "B": "LINUX", "C": "Android", "D": "HarmonyOS"}}, {"id": "c6", "group": 2, "type": "single", "title": "智慧健康服务系统", "points": 2, "stem": "机构计划向家属推送“老人健康排名榜”以激励康养活动，你认为这种做法____。", "answer": "B", "explain": "健康数据涉及个人隐私。向多个家属公开健康榜单会扩大披露范围，个体报告可按授权单独查看。", "options": {"A": "合理", "B": "不合理"}}, {"id": "c7", "group": 2, "type": "fill", "title": "智慧健康服务系统", "points": 3, "stem": "如果用 Python 语言判断心率是否异常（正常范围 60–100 次/分钟），请补全下面代码。", "answer": ["heart_rate < 60 or heart_rate > 100"], "explain": "正常范围包含 60 和 100。只要落在区间左侧或右侧就报警。用 59、60、100、101 四个边界附近的值检查。", "code": "heart_rate = int(input(\"输入心率值：\"))\nif ____: # 判断异常的表达式\n    print(\"警告！心率异常\")"}];
+const caseText = "某养老机构开发了一套“智慧健康服务系统”。该系统包含以下功能：\n\n1. 老人体征监测。老人佩戴的智能手环内置心率传感器和跌倒检测传感器。\n2. 环境监测。房间内配备温湿度传感器和烟雾报警器。\n3. 餐厅管理。老人在餐厅通过人脸识别就餐。\n\n各类设备数据通过院内 Wi-Fi 网络上传至云服务器。系统后端基于 Python 平台对数据进行分析，生成老人健康报告。家属可通过加密授权的手机 APP 远程查看报告及状态信息。阅读上述材料，回答以下问题。";
+const groups = ['单选题','操作题','综合题'];
+const storageKey = 'ruifan-2025-3-class-v1';
+const questionEl = document.querySelector('#question');
+const actionsEl = document.querySelector('#actions');
+const summaryEl = document.querySelector('#summary');
+const rows = [[1,150,228,174,124,157],[4,156,208,125,97,142],[3,168,251,188,82,166],[2,153,210,113,29,140]];
+const headings = ['部门代号','洗衣机','电视机','电冰箱','微波炉','空调','按部门总计'];
+const emptySheet = {vertical:false,horizontal:false,sort:'',operator:'',limit:''};
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catch {}
+let current = Number.isInteger(saved.current) && items[saved.current] ? saved.current : 0;
+let records = saved.records && typeof saved.records==='object' ? saved.records : {};
+
+const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const normalize = value => String(value ?? '').normalize('NFKC').replace(/\s+/g,'').toLowerCase();
+const ordinal = q => Number(q.id.slice(1));
+const get = q => records[q.id] || {};
+const sum = values => values.reduce((total,value)=>total+value,0);
+const isNonempty = value => String(value ?? '').trim() !== '';
+const groupTitle = q => q.group===2 ? '综合题 · 小问 '+ordinal(q) : groups[q.group]+' · 第 '+ordinal(q)+' 题';
+const correctLabels = q => [...q.answer].map(letter=>letter+'．'+q.options[letter]).join('；');
+
+function persist(){
+  try {localStorage.setItem(storageKey,JSON.stringify({current,records}));} catch {}
+}
+function hasAnswer(q, answer=get(q).answer){
+  if(q.type==='sheet') return answer && (answer.vertical || answer.horizontal || answer.sort || answer.operator || isNonempty(answer.limit));
+  if(Array.isArray(answer)) return answer.some(isNonempty);
+  return isNonempty(answer);
+}
+function pointsFor(good,weights){
+  return sum(weights.filter((_,index)=>good[index]));
+}
+function isAbnormalHeartRate(source){
+  // Accept the equivalent interval check and the comparisons shown in the lesson.
+  let exp = normalize(source).replace(/\(heart_rate\)/g,'heart_rate');
+  function stripPair(text){
+    while(text.startsWith('(') && text.endsWith(')')){
+      let depth=0;
+      let enclosing=true;
+      for(let i=0;i<text.length-1;i++){
+        if(text[i]==='(') depth++;
+        if(text[i]===')') depth--;
+        if(depth===0){enclosing=false;break;}
+      }
+      if(!enclosing) break;
+      text=text.slice(1,-1);
+    }
+    return text;
+  }
+  exp=stripPair(exp);
+  if(exp.startsWith('not(') && exp.endsWith(')')){
+    const inside=stripPair(exp.slice(3));
+    return ['60<=heart_rate<=100','100>=heart_rate>=60','heart_rate>=60andheart_rate<=100','heart_rate<=100andheart_rate>=60'].includes(inside);
+  }
+  const parts=exp.split('or').map(stripPair);
+  if(parts.length!==2) return false;
+  const low=part=>['heart_rate<60','60>heart_rate','heart_rate<=59','59>=heart_rate'].includes(part);
+  const high=part=>['heart_rate>100','100<heart_rate','heart_rate>=101','101<=heart_rate'].includes(part);
+  return (low(parts[0]) && high(parts[1])) || (high(parts[0]) && low(parts[1]));
+}
+function grade(q, answer){
+  if(q.type==='single'||q.type==='multi') return {score:answer===q.answer?q.points:0};
+  if(q.type==='sheet'){
+    const good=[!!answer.vertical && !!answer.horizontal,answer.sort==='asc',answer.operator==='gt'&&isNonempty(answer.limit)&&Number(answer.limit)===800];
+    return {score:sum(good.map((pass,i)=>pass?[4,3,3][i]:0)),good};
+  }
+  const values=Array.isArray(answer)?answer.map(normalize):[];
+  let good;
+  if(q.id==='b1') good=valuesFor(values,[['a>b','b<a'],['b'],['a']]);
+  else if(q.id==='b2') good=valuesFor(values,[['0','0.0'],['days'],['ex'],['total/days','(total/days)']]);
+  else if(q.id==='c7') good=[isAbnormalHeartRate(answer[0])];
+  else good=valuesFor(values,q.answer.map(value=>[normalize(value)]));
+  const weights=q.id==='b1'?[4,3,3]:q.id==='b2'?[2,2,3,3]:good.map(()=>q.points/good.length);
+  return {score:pointsFor(good,weights),good};
+}
+function valuesFor(values,accepted){return accepted.map((choices,i)=>choices.includes(values[i]));}
+function stateFor(q){
+  const entry=get(q);
+  if(entry.result) return entry.result.score===q.points?'correct':'review';
+  return hasAnswer(q,entry.answer)?'draft':'empty';
+}
+const stateNames={correct:'正确',review:'待订正',draft:'待判',empty:'未答'};
+function updateOverview(){
+  const answered=items.filter(q=>hasAnswer(q)).length;
+  document.querySelector('#progress-count').textContent=answered+' / '+items.length;
+  document.querySelector('#progress-bar').value=answered;
+  const root=document.querySelector('#tiles');
+  if(!root.hasChildNodes()){
+    root.innerHTML=groups.map((label,i)=>{
+      const questions=items.map((q,index)=>({q,index})).filter(({q})=>q.group===i);
+      const points=sum(questions.map(({q})=>q.points));
+      return '<section><h3>'+label+' <span>'+points+' 分</span></h3><div class="tiles">'+
+        questions.map(({q,index})=>'<button type="button" data-index="'+index+'">'+ordinal(q)+'</button>').join('')+'</div></section>';
+    }).join('');
+  }
+  root.querySelectorAll('button').forEach((button,i)=>{
+    const q=items[i]; const status=stateFor(q);
+    button.dataset.state=status;
+    button.setAttribute('aria-current',String(i===current));
+    button.setAttribute('aria-label',groupTitle(q)+'，'+stateNames[status]);
+  });
+}
+function renderOptions(q,data){
+  const inputType=q.type==='multi'?'checkbox':'radio';
+  return '<fieldset class="options"><legend class="sr-only">'+(q.type==='multi'?'可选择多项':'选择一项')+'</legend>'+
+    Object.entries(q.options).map(([key,value])=>{
+      const checked=(data.answer||'').includes(key);
+      const graded=data.result?(q.answer.includes(key)?' correct':checked?' missed':''):'';
+      return '<label class="option'+graded+'"><input name="option" type="'+inputType+'" value="'+key+'"'+(checked?' checked':'')+
+        '><span class="letter">'+key+'</span><span>'+esc(value)+'</span></label>';
+    }).join('')+'</fieldset>';
+}
+function renderFields(q,data){
+  const length=q.blanks||q.answer.length;
+  return '<div class="blank-list">'+Array.from({length},(_,i)=>{
+    const mark=data.result?.good[i];
+    return '<label class="blank">填空 '+(i+1)+'<input type="text" data-blank="'+i+'" data-mark="'+
+      (mark===undefined?'':mark?'yes':'no')+'" value="'+esc(data.answer?.[i])+'" autocomplete="off" spellcheck="false"></label>';
+  }).join('')+'</div>';
+}
+function renderGrid(sheet){
+  const entries=rows.map((row,i)=>({row,i,total:i===0||sheet.vertical?sum(row.slice(1)):null}));
+  if(sheet.sort) entries.sort((a,b)=>sheet.sort==='asc'?a.row[0]-b.row[0]:b.row[0]-a.row[0]);
+  const isFiltering=sheet.operator && isNonempty(sheet.limit);
+  const matches=total=>{
+    if(!isFiltering) return true;
+    if(total===null) return false;
+    return sheet.operator==='gt'?total>Number(sheet.limit):total>=Number(sheet.limit);
+  };
+  const display=entries.map((entry,index)=>({...entry,rowNumber:index+2})).filter(({total})=>matches(total));
+  return '<table class="sheet"><thead><tr><th scope="col">行</th>'+
+      [...'ABCDEFG'].map(col=>'<th scope="col">'+col+'</th>').join('')+'</tr></thead><tbody><tr class="labels"><th scope="row">1</th>'+
+      headings.map(col=>'<td>'+col+'</td>').join('')+'</tr>'+
+      display.map(({row,total,rowNumber})=>'<tr><th scope="row">'+rowNumber+'</th>'+row.map(value=>'<td>'+value+'</td>').join('')+
+        '<td class="formula" title="'+(total===null?'':'=SUM(B'+rowNumber+':F'+rowNumber+')')+'">'+(total??'')+'</td></tr>').join('')+
+      (display.length?'':'<tr><td colspan="8">当前条件下没有匹配记录</td></tr>')+
+      '<tr class="sum"><th scope="row">6</th><td>按品名汇总</td>'+[1,2,3,4,5].map((col,i)=>'<td class="formula" title="'+
+        (i===0||sheet.horizontal?'=SUM('+('BCDEF'[i])+'2:'+('BCDEF'[i])+'5)':'')+'">'+(i===0||sheet.horizontal?sum(rows.map(r=>r[col])):'')+'</td>').join('')+
+      '<td></td></tr></tbody></table>';
+}
+function renderSheet(answer){
+  const sheet={...emptySheet,...answer};
+  const option=(key,label,selected)=>'<option value="'+key+'"'+(key===selected?' selected':'')+'>'+label+'</option>';
+  return '<div class="sheet-help"><span>原表已给出 G2 和 B6 的公式。</span><a download="家用电器统计表.xlsx" href="data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,UEsDBAoAAAAAAIdO4kAAAAAAAAAAAAAAAAAJAAAAZG9jUHJvcHMvUEsDBBQAAAAIAIdO4kAIJ/buUAEAAGQCAAAQAAAAZG9jUHJvcHMvYXBwLnhtbJ2Sz0oDMRDG74LvEHLSg01bRKRkU/yLh4oFq/eYnW0ju0lIxqX1Wbx4EHwDT76Ngo9hdoO6FU/eZvJ9fPObIXy8rEpSgw/amowOen1KwCibazPP6NXsdGefkoDS5LK0BjK6gkDHYnODT7114FFDIDHChIwuEN2IsaAWUMnQi7KJSmF9JTG2fs5sUWgFx1bdVWCQDfv9PQZLBJNDvuO+A2lKHNX439DcqoYvXM9WLgILfmQrJ81KTGAep5GtQ9C3ccVtMtGVRsg5+3LwA+dKrSTGg4hzrbwNtkByslRQctYV+RnI5k5TqX0QvMZRDQqtJ0Hfx0sNKbmRARqCjNbSa2kwkjS21LR16QJ68f7y9Pb68PH4zFnU01tbdq3dWu+KQWuIxbqxCUgcUVgnnGksIVwUU+nxD+BBF7hlSLgJ53IBgGlml6/dOE76lc1+vof4BFBLAwQUAAAACACHTuJAyjsAY0wBAABpAgAAEQAAAGRvY1Byb3BzL2NvcmUueG1sfZJfa8MgFMXfB/sOwfdEk9LSSZKyP/SphcE6NvYmetvKogZ1TfvtZ5I2S9nYo95zf55zMF8cVRUdwDppdIHShKAINDdC6l2BXjfLeI4i55kWrDIaCnQChxbl7U3Oa8qNhWdrarBegosCSTvK6wLtva8pxo7vQTGXBIUOw62xivlwtDtcM/7JdoAzQmZYgWeCeYZbYFwPRHRGCj4g6y9bdQDBMVSgQHuH0yTFP1oPVrk/F7rJSKmkP9Uh09numC14PxzURycHYdM0STPpbAT/KX5fr166qLHUbVccUJkLTrkF5o0tV6DNwUSvDmyOR/dthxVzfh3q3koQD6fyXiippfO2Xczxb0HgdjF6OIgoGKN9jMvkbfL4tFmisu02JmmcZhsyo9MZJeSjff9qvzXaX6izi3+JWRZwMZlsyJxO72iWjYgXQNn5vv4c5TdQSwMEFAAAAAgAh07iQJtL3yb/AAAAgAEAABMAAABkb2NQcm9wcy9jdXN0b20ueG1snZDJboMwFEX3lfoPlvfGQ0obkCEqkGy6aKWk2SNjEiQ8yDa0qOq/11E67Lt8uk9H516+eVcjmKXzg9EFpAmBQGphukGfCvh62KE1BD60umtHo2UBF+nhpry94S/OWOnCID2ICO0LeA7B5hh7cZaq9UmMdUx641Qb4ulO2PT9IGRjxKSkDpgRco/F5INRyP7i4JWXz+G/yM6Ii50/HhYbdUv+DV9Ar8LQFfCjSeumSUmK2DarESW0Qtkqe0BkTQirWL3LHrefENjLM4NAtypWf9o/R2w3iVBNw9gdpYvoOeSjffPBlYykDFGaxA0TSlb0juO/kOMfh5Lji9x1uvILUEsDBAoAAAAAAIdO4kAAAAAAAAAAAAAAAAADAAAAeGwvUEsDBAoAAAAAAIdO4kAAAAAAAAAAAAAAAAAOAAAAeGwvd29ya3NoZWV0cy9QSwMEFAAAAAgAh07iQHd6wimfAwAA/gkAABgAAAB4bC93b3Jrc2hlZXRzL3NoZWV0MS54bWyNVk2TmzgQvW/V/gdKp91DwDD+LuNUjI2zW0lVKpNszhoQtmoAsUI2k/3125IsLIQPucyYfk/d/VottTbv36rSuxLeUlbHKPQnyCN1xnJan2L0/Vv6bom8VuA6xyWrSYx+kha93/7+26Zj/LU9EyI88FC3MToL0ayDoM3OpMKtzxpSA1IwXmEBn/wUtA0nOFeLqjKIJpN5UGFaI+1hzX/FBysKmpE9yy4VqYV2wkmJBeTfnmnTGm9v+S/5yznuQKvJx0pxr5HeXzgd5VfRjLOWFcLPWBXo1MYqV8FqoLPKRo4eFKvC/PXSvAPHDYh7oSUVP5VckxARdz9d1/ld0/pZfcvCKlC4CIhILq1g1R4LjLYbtQNfeLDd5BSqKLfe46SI0YdwfZwjsCvGP5R0rfXbE/jlmZQkEySHVkGebIEXxl4l8S8wTaRvRZAecSbolSSkLGP0t+yif1UM+AkBgj6C/dtES1XTfOFeTgp8KUXCyh80F+cYrZCxfWXdR0JPZwGpTP1ohjx2ESWtySdyJSWgMXJs4CVGSl7GSggFf72Kyq5HXoXftCQdJoyQl6mS3eKGMul+weK2AP53ZoE/fbQk0KGUWln97YazzoPOhJgy9QjOmw7Ui4FKNVgeqHC9gIJmkv0B6NKCPFjTgvW6nWyCK9QuuzF2Y0Y4ZCRjRjRk7MeMpyHjMGZMh4x0zJgNGccxY94zAihPXyPYhAelkFYonCqCI3GnsVBjM6dEiY1G0bIPqkq8t9Fw4cg6DNDIQdMBOlsMPR/vaLF9/v75j120TqM/N0Eh93H5dK/xQP3TQ/XSatQ7Wew0ZtTfi6r0JTYaTVz1NhpGzpYdbHTlyEttMJw6PXU0qDz09ubCcXmwudJq5N3rogTsNHaTN3cEJDYazZzG2NtouHTWHmx06QhIbTCcO1U9GtSVB3fPA3nSauQ5cXYaM7vniE9sNAqdzt7baBg6aw82Gq2GzZnaYDh1HB8N6sqbP5QnrVLe/ZZyemVnGNtNfxR2M3MU5pFDTwxdXr7yHty7hoNrSF0DDDSdVC9Bzx59Gzf4RD5jfqJ165WkgNt14i9ANNeTRX8I1qi794UJGKL67oaHDIGEJj6QC8aE+YAo0uczEZfGa3BD+DP9D95NMLgYp/BkUS+VGDWMC46pkHPlrJylyouHS3qqf1BxvqUlxypwwMg4yQ+cMw6zy/40k1XeM/K5dSnxV1yfIKiaWoHNhaVB/3Lb/g9QSwMECgAAAAAAh07iQAAAAAAAAAAAAAAAAAkAAAB4bC90aGVtZS9QSwMEFAAAAAgAh07iQPj+HBCNBgAAmBsAABMAAAB4bC90aGVtZS90aGVtZTEueG1s7Vnfbxs1HH9H4n+w7n1r0iZdUy2dmjRZYetWNdnQHp2Lc+fFdz7ZTru8TdvjJCTEQHtBQrzwgIBJmwQS45+hY2gMaf8CX9t3l3Nzoe1WgYBFVXNnf/z9/f36a+fipTsRQ/tESMrjplc9X/EQiX0+pHHQ9G70u+fWPCQVjoeY8Zg0vSmR3qWN99+7iNdVSCKCYH0s13HTC5VK1peWpA/DWJ7nCYlhbsRFhBW8imBpKPAB0I3Y0nKlsroUYRp7KMYRkL0+GlGfoOc//vTyq0e/3H0Af95GxqPDgFGspB7wmehpDsRZaLDDcVUj5FS2mUD7mDU9YDfkB31yR3mIYalgoulVzMdb2ri4hNfTRUwtWFtY1zWfdF26YDheNjxFMMiZVru1xoWtnL4BMDWP63Q67U41p2cA2PdBUytLkWatu1ZtZTQLIPs4T7tdqVdqLr5Af2VO5kar1ao3UlksUQOyj7U5/Fpltba57OANyOLrc/haa7PdXnXwBmTxq3P47oXGas3FG1DIaDyeQ2uHdrsp9Rwy4my7FL4G8LVKCp+hIBry6NIsRjxWi2Itwre56AJAAxlWNEZqmpAR9iGY2zgaCIo1A7xOcGHGDvlybkjzQtIXNFFN78MEQ2LM6L1+9u3rZ0/Q62ePD+89Pbz3w+H9+4f3vre0nIXbOA6KC199/ckfX9xFvz/58tXDz8rxsoj/9bsHz3/+tBwIGTST6MXnj397+vjFo49ffvOwBL4p8KAI79OISHSNHKA9HoFuxjCu5GQgTreiH2LqrMAh0C4h3VGhA7w2xawM1yKu8W4KKB5lwMuT246svVBMFC3hfCWMHOAO56zFRakBrmheBQv3J3FQzlxMirg9jPfLeLdx7Li2M0mgamZB6di+HRJHzF2GY4UDEhOF9BwfE1Ki3S1KHbvuUF9wyUcK3aKohWmpSfp04ATSbNE2jcAv0zKdwdWObXZuohZnZVpvkX0XCQmBWYnwfcIcM17GE4WjMpJ9HLGiwa9iFZYJ2ZsKv4jrSAWeDgjjqDMkUpatuS5A34LTr2CoV6Vu32HTyEUKRcdlNK9izovILT5uhzhKyrA9GodF7AdyDCGK0S5XZfAd7maIfgc/4Hihu29S4rj7+EJwgwaOSLMA0TMTUeLLy4Q78dubshEmpspASXcqdUTjvyrbjELdthzele2mtwmbWFnybB8p1otw/8ISvYUn8S6BrJjfot5V6HcV2vvPV+hFuXz2dXlWiqFK64bE9tqm844WNt4jylhPTRm5Kk3vLWEDGnZhUK8zZ0+SH8SSEB51JgMDBxcIbNYgwdVHVIW9ECfQt1c9TSSQKelAooRLOC+a4VLaGg+9v7Knzbo+h9jKIbHa4UM7vKKHs+NGTsZIFZgzbcZoRRM4KbOVCylR0O1NmFW1UCfmVjWimaLocMtV1iY253Iwea4aDObWhM4GQT8EVl6F079mDecdzMhQ2936KHOL8cJZukiGeEhSH2m9531UNU7KYmVOEa2HDQZ9djzGagVuDU32LbidxElFdrUF7DLvvY2XsgieeQmoHU1HFheTk8XooOk16st1D/k4aXojOCrDY5SA16VuJjEL4NrJV8KG/bHJbLJ85s1GppibBFW4/bB2n1PYqQOJkGoLy9CGhplKQ4DFmpOVf7kOZj0rBUqq0cmkWFmDYPjHpAA7uq4loxHxVdHZhRFtO/uallI+UUT0wuEBGrCJ2MPgfh2qoM+QSrjxMBVBv8D1nLa2mXKLc5p0xUsxg7PjmCUhTsutTtEsky3cFKRcBvNWEA90K5XdKHd6VUzKn5EqxTD+n6mi9xO4glgZag/4cEksMNKZ0vS4UCGHKpSE1O8KaBxM7YBogStemIaggqtq8y3Ivv62OWdpmLSGk6TaowESFPYjFQpCdqEsmeg7hlg13bssSZYSMhFVEFcmVuwB2Sesr2vgqt7bPRRCqJtqkpYBgzsaf+57mkGDQDc5xXxzKlm+99oc+Ls7H5vMoJRbh01Dk9k/FzFvD2a7ql1vlmd7b1ERPTFrs2pZVgCzwlbQSNP+DUU45VZrK9acxsv1TDjw4rzGMJg3RAlcJCH9D/Y/KnxGTBjrDbXP96C2Ivj9QhODsIGoPmcbD6QLpB0cQONkB20waVLWtGnrpK2WbdZn3OnmfI8YW0t2En+f0th5c+ayc3LxLI2dWtixtR1baGrw7NEUhaFRdpAxjjE/mBV/zOKD2+DoLfjZYMKUtLQNaONPUEsDBBQAAAAIAIdO4kAk3LTBbgoAAMROAAANAAAAeGwvc3R5bGVzLnhtbNVcbY/bWBX+jsR/sFzBhxUziR3nxd3JlCYzlpAWtFKLtBKgKpM4M5aceEicamZXSIVuGVhUpFUXCquVWHZVygc6wIKgWrbdP9OkmU/7F/bcF9+X5Mb20MRxGqljOz73nPOc55x7fe91dq6d9HzttjsYekG/rhvbRV1z++2g4/UP6/oPbzpbNV0bhq1+p+UHfbeun7pD/druN7+xMwxPfffGkeuGGjTRH9b1ozA8vlooDNtHbq813A6O3T580w0GvVYIp4PDwvB44LY6QyTU8wtmsVgp9FpeX9/d6Y96Ti8cau1g1A/rusUuaeSb73XgoqVrpLVm0AFTbmnf/ukoCF//6stH5OA17cp3rlwpbheLt7TXFd/+eCv+e9LKFvlz7Rpu5Lu3NL0Q2ScaY6YzJtYS9ZeSGfFGGLNGUAiw1GsadZieXaLd0oJ2I2hZ0/yC1LoMXoFGd3enG/R5kE0Dooyu7O4M39Zut3zgn4nBbvVccj4+/82LZw/QtfZRazAErpHbSha6ViDCM00Y+PbADwZaCEwEouAr/aRGi0gOk5cq73n9YDCn5wDdFZlbntNVQlcSdRnEgWRtTNO8V9jeRE0pvYrRkw69V/JocHhQ1x2nBJ9qJRWAr+AWVWY3i1B/lqnsQGSGEC+q0MH/lqnQi1dYddBnmQoXeUjzbMncH8W7V4P41ZaaBAnupUuElMyUdGHg2mLJWjKUqvRmtAQclwpjjDK7WSlnpsy5Xt3LTBnUEmO5yiSGzJcTVCxLq8vumg7Zt0pKJmQ3IqWzOvfm8VwmW/DAZAiDG8/32Zi2VELDHbiyu3PcCkN30HfgRKPHN0+PYaTShzE2Ar5A7ku4+3DQOjVMPAZJJzAMfK+DrDhsisWmrGuhh4bdxe2qbds1o1Kr1WyrZOBR1gG92et33BMXxuEVMvgSnEhrcLL+Euivlsu1smGblmEjLFaon5VAx2k2V6yL9pEVjvWafG027VXjSn2FR8eIV2WIq12q2RUT6FXElF1hXKn+jOgruLmW9BEolS3MLH2a1eZ+Nuljc0plmz6UUlWuP1usqf5VZw4N6fUy+mQTUjzSWH0xqGbjDcxRRTVvLcVAIOha9AtjiWwThBWj/YadfV++FqyFYpgt1rQYZT+MyLbmU0o1K/vOyvu3iL6mA59sShWe/Fp94RUqYrbhY6NAVpHXlCVM/1qqhNAjvCL++CETHmsPgkEHVow0ulhjFOGRklzb3fHdbggPbQPv8Aj9DYNj9AgXhGHQg4OO1zoM+i0fDguRRPQXScJSE6wq1fXwCK8KkfkH9uCJRwoFdB9VkOZ2bAk2JM3dYG9kbprbiWPJfoG/KkQiFT234416gCJxmBGXwISwS1YRtSVBR6tKw0QfVFUS0ZuXSABwXiAJw3mJtDDG+chnu9P6KEik81EQSOmjIHFZHzvB6MB3GScoaHzWT+Vlosy8n4kiCk8TZdL6KqeFMrpSLiTbIt3+/5kBRhHByB61u44DCxB4GhEq2aunaHxgVUktSMyHNUFAAWSCRFof5ZDOYbmo0rEu0kITkFbVKlatslkhNStON+1GoFdqu75/A3Ufb3VZ12TZkEAnXWHdHvY3oPVitJ8AHcIMLD0k3RA5AbMlIQsv9hMptAlBLaW1jo/9Uwdax22TM7iVnzVwx8nPr/veYb/nigJvDoLQbYd4NwbqV1vRLWiTRui10Sp5GyRcsjJ90p0xVfAPbQ6glprggOggMfUHo96BO3DwBg1uVLZGwvNiZCTMY3EbAWYMoNrGFQBHdpdsRIwtvO1jI0xV0xFGjEKo4SQm1NnSETgY0dEAlDkf126khffkbFrQkdG0BkGm5whOkZgwjxIZeQliOlmXdmQm7bo2qBNCQFMG5BlcgQ8CuHDIOQtcjqlTcr+/gg5KsFDIKjjkFsItMRY2Mh19bEhSCagaAqxwOS2smdcB0WRYe9yw7No8i9HgX1XB4HpMtsm0WG09gG2zeTdRyC0TSkPa5MpHzQKDcxJpAcZSbp/pDJhyjjLGhGMebEj+GCBXmyQmqps0j2WrMn/WFCq4AJUhjZDhZG1QCTMHpXw9BQnICakAG9UEksE9MchlW1FQTCPSgV08EyDuMUZm2nkI0ZZMhGfhvJgoPJab0jRRrmItPDjAuy1CsHNlJSdkbvthIbWhx+BJk1McjU0wsiTldk6RzO+QhmcNGkfkk5JC2pi5paRgJBon5hNJoUuETegbYCSgmk8kxXDnt+fm2Z1bSgpAwisf+Y+2md8xOY+2uRF5s/ZesSCurZOVdmGRHb3XJC2XQwcZLVSgQ9XcGVw/6aoX21NIQ3mOpMkjSoNObcMX+JFFmElAL5m32CL6UTDw3oZFFGEZ/fIL64ucWqpZsAehgFb3MfaAtrDBQd7ewGKjoZfB6/r46dPp43cFhA5Gng970hnaswLTfz8eP/35j4o/iWTAD0EGb5yflTGL39K2tPEXn0//cXfy+7Pxk4cXn3w0/fVnGiQUCQ0iLVdcIu8TRls0qKnT5w/G9x5FEigXuQQMswCCWb3E1kgClRgugV/3mRUY37/74tn98a9+efHhB4KLqIJySbwTdlbSSnQR9We8kRLeDj3byvi/55G1qGvht8MUlMI/0dxIDg3luBx5V3gGyEqirWgUwxux1OD+597Fg+eT37KI4HV6LqWM4cs/Pgd0J3//IDIXr5tzIfwWyTwqn03Pv7x4eP7yw3enc1pl6ihhnfzrrxdn7zGVMnXAbAW0CzECdYSyeBqJW15S0mLy8dnFJ3/QgHpUSKYSeWdx1t/pk7+M338PEmXy0d+YoEwfgE1hNNHGRGQKweSSQmT6+FOAZnLn8Yw6mUZlJY+oc6yQ4cEvR8SIQ4TBiB+QBCEl0RdGg+nGUyi8GZjuVjhLDeZVR+YOPJkrhBbqZkHF4wKuG/YGKZpB1evs8yg2eLzDRcB6lcj5n1+eP2QiMnVgk5ZCZPLpncmfHo3v/2587+7k4y+YrMweMFghu7BKgzCt0jKjysrMUZR5HmyZVvCSs8IOUlXmfZCLEiCokJ3882xy53+RvXgWQ0BZmQHjR8/Y/XJfBpOHChUXd37x4ukTJiJTCJ6kFSILkYWQEmQBCaniKjUrkGX8h5+IERuAVbPL2MGbkUkGACqaWdjX8WZkvsGygKKZhagwupRkvpGfwZmtlgut4c3MsE5Ng5jRCXTWIrhglsIdRXRYhYAeVGwAtuQpGliIB29G5idsNFU0sxAP3ozMWdgrpmhG4Q5jK9pdJo4PlIAutIM3I3PWUsK6sPzyZmTOWsoUVLjDypolsxW2ASvwWOgOb0Zma1kZ5IXu8GZktpZxkPkzFQztwxbs9cebl9nYHvjVcbutkR/eZF/WdX78ffzOCMSd3vWmdzsIcRN1nR+/gd7DId22exK+MYQ3Z+CvNhp4df2d/UbV3tt3zK1asVHbskpuecsuN/a2ylazsbfn2EWz2PwZ1DP0825XTwxr7ifeel57EAyDbrjdhtd7gm7Xa7vzP/JmF+zoZ96gkatDH+4aUGep8Tf4tbounBDzUfAKYDb5HztRGLKfn9v9GlBLAwQUAAAACACHTuJALAxYKwEBAAB0AQAAFAAAAHhsL3NoYXJlZFN0cmluZ3MueG1ss7GvyM1RKEstKs7Mz7NVMtQzUFJIzUvOT8nMS7dVCg1x07VQUiguScxLSczJz0u1VapMLVayt+PlsikuLlEA6s0rtlXKKCkpsNLXL07OSM1NLNbLL0jNA8qk5RflJpYAuUXp+sUFRamJKcUZqakluTn6RgYGZvq5iZl5SgrJ+aV5JbZKQEtK8zILS1OdYXw7m+JMO5sSu5fNK15OX/Fk9+Kn/dtt9EvsbPRB4hC5Z1umv1i4+NmcXegSz6dsfbG8DbvE07YNz9dtRNfxdN+6Z5sXPW/qRJd4vnLXiw3N6KLPejohDnvWsPvFuoVYpJ9Obnw6offZxnagCoS0PjDU7ABQSwMEFAAAAAgAh07iQMzQOYAoAQAA3QEAAA8AAAB4bC93b3JrYm9vay54bWyNkU1PwzAMhu9I/IfId5Z2H4xNaychQOyCJgHjHBp3jZYvJRkd/x631RhHTvZrO49eO6v1yWj2hSEqZwvIRxkwtJWTyu4LeH97urkDFpOwUmhnsYBvjLAur69WrQuHT+cOjAA2FtCk5Jecx6pBI+LIebTUqV0wIpEMex59QCFjg5iM5uMsu+VGKAsDYRn+w3B1rSp8cNXRoE0DJKAWiezHRvkI5apWGnfDRkx4/yIM+T5pYFrE9ChVQlnAhKRr8VKYAQtHf39UmrqLSTYGXv4uuQ0kum13Ctt4qXeStcpK134omRq64DzPCTXUnlHtm0TFfL7IOh7/w+gPQaw+Mtu7fO2Ok9PFu7ghI5SHpaIkbGTeE87PKqGrbWBd6Aen09l41k+cf6b8AVBLAwQKAAAAAACHTuJAAAAAAAAAAAAAAAAABgAAAF9yZWxzL1BLAwQUAAAACACHTuJAezh2vP8AAADfAgAACwAAAF9yZWxzLy5yZWxzrZLPSsQwEMbvgu8Q5r5NdxUR2XQvIuxNZH2AmEz/0CYTklntvr1BUSzUugePmfnmm998ZLsb3SBeMaaOvIJ1UYJAb8h2vlHwfHhY3YJIrL3VA3lUcMIEu+ryYvuEg+Y8lNouJJFdfFLQMoc7KZNp0elUUECfOzVFpzk/YyODNr1uUG7K8kbGnx5QTTzF3iqIe7sGcTiFvPlvb6rrzuA9maNDzzMr5FSRnXVskBWMg3yj2L8Q9UUGBjnPcnU+y+93SoesrWYtDUVchZhTitzlXL9xLJnHXE4fiiWgzflA09PnwsGR0Vu0y0g6hCWi6/8kMsfE5JZ5PjVfSHLyLat3UEsDBAoAAAAAAIdO4kAAAAAAAAAAAAAAAAAJAAAAeGwvX3JlbHMvUEsDBBQAAAAIAIdO4kDl8KIY7QAAALoCAAAaAAAAeGwvX3JlbHMvd29ya2Jvb2sueG1sLnJlbHOtks9qwzAMxu+DvYPRfXHSjTFGnV7GoNetewBjK39oYgdLW5u3n8ihWaB0l1wMn4S/7yfL292579QPJmpjMFBkOSgMLvo21Aa+Du8PL6CIbfC2iwENjEiwK+/vth/YWZZL1LQDKXEJZKBhHl61JtdgbymLAwbpVDH1lkWmWg/WHW2NepPnzzr99YBy4an23kDa+ydQh3GQ5P+9Y1W1Dt+i++4x8JUITY1N6D85yXgkxjbVyAYW5UyIQV+HeVwVhsdOXnOmmPSt+M2a8Sw7wjl9kno6i1sMxZoMp5iO1CDyzHEpkWxLOhcYvfhx5S9QSwMEFAAAAAgAh07iQKjxWnNnAQAADQUAABMAAABbQ29udGVudF9UeXBlc10ueG1srZTLTgIxFIb3Jr7DpFszU3BhjGFg4WWpJOID1PbANPSWnoLw9p4pYAJBgYybSTrt+b///L0MRitriiVE1N7VrF/1WAFOeqXdrGYfk5fynhWYhFPCeAc1WwOy0fD6ajBZB8CCqh3WrEkpPHCOsgErsPIBHM1MfbQi0TDOeBByLmbAb3u9Oy69S+BSmVoNNhw8wVQsTCqeV/R74ySCQVY8bha2rJqJEIyWIpFTvnTqgFJuCRVV5jXY6IA3ZIPxo4R25nfAtu6NoolaQTEWMb0KSza48nIcfUBOhqq/VY7Y9NOplkAaC0sRVNC2rECVgSQhJg0/nv9kSx/hcvguo7b6YuICk7eXMw8allnmTPjKcGxEBPWeIp1I7EzHEEEobACSNdWe9u6oHIu99ZHWBv7dQBY9QU50qYDnb79zAFnmBPDLx/mn9/POsMO0KfXKCu3O4OctQtp9qune9b6Rtr8svPPB82M2/AZQSwECFAAUAAAACACHTuJAqPFac2cBAAANBQAAEwAAAAAAAAABACAAAAAQHwAAW0NvbnRlbnRfVHlwZXNdLnhtbFBLAQIUAAoAAAAAAIdO4kAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAEAAAAHgcAABfcmVscy9QSwECFAAUAAAACACHTuJAezh2vP8AAADfAgAACwAAAAAAAAABACAAAACcHAAAX3JlbHMvLnJlbHNQSwECFAAKAAAAAACHTuJAAAAAAAAAAAAAAAAACQAAAAAAAAAAABAAAAAAAAAAZG9jUHJvcHMvUEsBAhQAFAAAAAgAh07iQAgn9u5QAQAAZAIAABAAAAAAAAAAAQAgAAAAJwAAAGRvY1Byb3BzL2FwcC54bWxQSwECFAAUAAAACACHTuJAyjsAY0wBAABpAgAAEQAAAAAAAAABACAAAAClAQAAZG9jUHJvcHMvY29yZS54bWxQSwECFAAUAAAACACHTuJAm0vfJv8AAACAAQAAEwAAAAAAAAABACAAAAAgAwAAZG9jUHJvcHMvY3VzdG9tLnhtbFBLAQIUAAoAAAAAAIdO4kAAAAAAAAAAAAAAAAADAAAAAAAAAAAAEAAAAFAEAAB4bC9QSwECFAAKAAAAAACHTuJAAAAAAAAAAAAAAAAACQAAAAAAAAAAABAAAADEHQAAeGwvX3JlbHMvUEsBAhQAFAAAAAgAh07iQOXwohjtAAAAugIAABoAAAAAAAAAAQAgAAAA6x0AAHhsL19yZWxzL3dvcmtib29rLnhtbC5yZWxzUEsBAhQAFAAAAAgAh07iQCwMWCsBAQAAdAEAABQAAAAAAAAAAQAgAAAA8BkAAHhsL3NoYXJlZFN0cmluZ3MueG1sUEsBAhQAFAAAAAgAh07iQCTctMFuCgAAxE4AAA0AAAAAAAAAAQAgAAAAVw8AAHhsL3N0eWxlcy54bWxQSwECFAAKAAAAAACHTuJAAAAAAAAAAAAAAAAACQAAAAAAAAAAABAAAAByCAAAeGwvdGhlbWUvUEsBAhQAFAAAAAgAh07iQPj+HBCNBgAAmBsAABMAAAAAAAAAAQAgAAAAmQgAAHhsL3RoZW1lL3RoZW1lMS54bWxQSwECFAAUAAAACACHTuJAzNA5gCgBAADdAQAADwAAAAAAAAABACAAAAAjGwAAeGwvd29ya2Jvb2sueG1sUEsBAhQACgAAAAAAh07iQAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAQAAAAcQQAAHhsL3dvcmtzaGVldHMvUEsBAhQAFAAAAAgAh07iQHd6wimfAwAA/gkAABgAAAAAAAAAAQAgAAAAnQQAAHhsL3dvcmtzaGVldHMvc2hlZXQxLnhtbFBLBQYAAAAAEQARAAcEAACoIAAAAAA=">下载原始工作簿</a></div>'+
+    '<div class="sheet-scroll" tabindex="0" aria-label="家用电器统计表预览">'+renderGrid(sheet)+'</div><div class="sheet-actions"><button class="btn small" data-action="fill-down" aria-pressed="'+sheet.vertical+'">'+
+    (sheet.vertical?'撤销向下填充':'从 G2 向下填充')+'</button><button class="btn small" data-action="fill-right" aria-pressed="'+sheet.horizontal+'">'+
+    (sheet.horizontal?'撤销向右填充':'从 B6 向右填充')+'</button></div><div class="sheet-ctrl"><label>部门代号排序<select data-sheet="sort">'+
+    option('','选择排序',sheet.sort)+option('asc','升序',sheet.sort)+option('desc','降序',sheet.sort)+
+    '</select></label><div class="filter"><label>总计筛选条件<select data-sheet="operator">'+option('','选择条件',sheet.operator)+
+    option('gt','大于',sheet.operator)+option('gte','大于或等于',sheet.operator)+'</select></label><label>筛选数值<input type="number" step="1" data-sheet="limit" value="'+esc(sheet.limit)+'"></label></div></div>';
+}
+function renderFeedback(q,data){
+  if(!data.result) return '';
+  const {score,good}=data.result;
+  let notes='';
+  if(q.type==='sheet') notes='<ol>'+['向下与向右填充','按部门代号升序排序','对部门总计筛选大于 800'].map((label,i)=>'<li>'+label+' · '+(good[i]?'正确':'待订正')+'</li>').join('')+'</ol>';
+  const answer=q.options?correctLabels(q):Array.isArray(q.answer)?q.answer.join('；'):q.answer;
+  const heading=score===q.points?'答对了':score>0?'部分正确':'再想一想';
+  return '<div class="feedback" aria-label="判定与讲解"><header><h3>'+heading+'</h3><span class="award">'+score+' / '+q.points+' 分</span></header>'+
+    notes+'<p class="sol">参考答案　'+esc(answer)+'</p><p>'+esc(q.explain)+'</p></div>';
+}
+function render(options={}){
+  const q=items[current]; const data=get(q);
+  const firstCase=options.caseOpen ?? (q.id==='c1');
+  const caseMarkup=q.group===2?'<details class="case" '+(firstCase?'open':'')+'><summary>阅读案例材料</summary><p>'+esc(caseText)+'</p></details>':'';
+  const content=q.options?renderOptions(q,data):q.type==='sheet'?renderSheet(data.answer):renderFields(q,data);
+  questionEl.innerHTML='<div class="strap"><strong>'+groupTitle(q)+'</strong><span>'+q.points+' 分'+(q.type==='multi'?' · 多选':'')+'</span></div>'+
+    caseMarkup+'<h2 class="question-title" id="current-title" tabindex="-1">'+esc(q.title||q.stem)+'</h2>'+
+    (q.title?'<p class="stem">'+esc(q.stem)+'</p>':'')+(q.code?'<pre><code>'+esc(q.code)+'</code></pre>':'')+
+    content+'<p id="status" class="status" role="status"></p><div id="feedback" aria-live="polite">'+renderFeedback(q,data)+'</div>';
+  actionsEl.innerHTML='<div><button class="btn" data-action="prev" '+(current===0?'disabled':'')+'>上一题</button>'+
+    '<button class="btn" data-action="'+(current===items.length-1?'summary':'next')+'">'+(current===items.length-1?'查看得分':'下一题')+
+    '</button></div><button class="btn primary" data-action="check">判定本题</button>';
+  updateOverview();
+}
+function navigate(index){
+  if(!items[index]) return;
+  current=index; persist(); render();
+  questionEl.querySelector('h2').focus({preventScroll:true});
+  questionEl.scrollIntoView({block:'nearest'});
+}
+function setAnswer(q,answer){
+  records[q.id]={answer};
+  persist(); updateOverview();
+  questionEl.querySelectorAll('[data-mark]').forEach(el=>el.dataset.mark='');
+  questionEl.querySelectorAll('.option.correct,.option.missed').forEach(el=>el.classList.remove('correct','missed'));
+  questionEl.querySelector('#feedback').innerHTML='';
+  questionEl.querySelector('#status').textContent='';
+}
+function checkCurrent(){
+  const q=items[current]; const data=get(q);
+  if(!hasAnswer(q,data.answer)){
+    questionEl.querySelector('#status').textContent='请先作答，再判定本题。';
+    questionEl.querySelector('input,select,button')?.focus();
+    return;
+  }
+  records[q.id]={answer:data.answer,result:grade(q,data.answer)};
+  persist(); render({caseOpen:questionEl.querySelector('details')?.open});
+  const feedback=questionEl.querySelector('.feedback');
+  feedback.tabIndex=-1;
+  feedback.focus({preventScroll:true});
+  feedback.scrollIntoView({block:'nearest'});
+}
+function renderSummary(){
+  const graded=items.filter(q=>get(q).result);
+  const scored=q=>get(q).result?.score??0;
+  document.querySelector('#summary-content').innerHTML='<p><strong>'+sum(graded.map(scored))+
+    ' / 100 分</strong>　已判 '+graded.length+' / '+items.length+' 题</p><ul>'+
+    groups.map((group,i)=>{
+      const qs=items.filter(q=>q.group===i);
+      return '<li><span>'+group+'</span><strong>'+sum(qs.map(scored))+' / '+sum(qs.map(q=>q.points))+' 分</strong></li>';
+    }).join('')+'</ul><p>多选全对计分，填空和操作按步骤计分。</p>';
+  summaryEl.querySelector('[data-action="check-all"]').disabled=!items.some(q=>hasAnswer(q)&&!get(q).result);
+  summaryEl.querySelector('[data-action="reset"]').disabled=!items.some(q=>hasAnswer(q));
+}
+function gradeAll(){
+  items.filter(q=>hasAnswer(q)).forEach(q=>{const entry=get(q);entry.result=grade(q,entry.answer);});
+  persist(); render(); renderSummary();
+}
+function updateSheet(field,value){
+  const q=items[current]; const next={...emptySheet,...get(q).answer,[field]:value};
+  setAnswer(q,next);
+  render();
+  questionEl.querySelector('[data-sheet="'+field+'"]')?.focus({preventScroll:true});
+}
+questionEl.addEventListener('input',event=>{
+  const target=event.target; const q=items[current];
+  if(target.matches('[data-blank]')){
+    const values=Array.from(questionEl.querySelectorAll('[data-blank]'),input=>input.value);
+    setAnswer(q,values);
+  }
+  if(target.dataset.sheet==='limit'){
+    const next={...emptySheet,...get(q).answer,limit:target.value};
+    setAnswer(q,next);
+    questionEl.querySelector('.sheet-scroll').innerHTML=renderGrid(next);
+  }
+});
+questionEl.addEventListener('change',event=>{
+  const target=event.target; const q=items[current];
+  if(target.matches('input[name=option]')){
+    const answer=Array.from(questionEl.querySelectorAll('input[name=option]:checked'),input=>input.value).sort().join('');
+    setAnswer(q,answer);
+  }
+  if(target.matches('select[data-sheet]')) updateSheet(target.dataset.sheet,target.value);
+});
+document.addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if(!button) return;
+  if(button.dataset.index!==undefined){navigate(Number(button.dataset.index));return;}
+  const q=items[current];
+  switch(button.dataset.action){
+    case 'prev': navigate(current-1); break;
+    case 'next': navigate(current+1); break;
+    case 'check': checkCurrent(); break;
+    case 'fill-down': updateSheet('vertical',!get(q).answer?.vertical); questionEl.querySelector('[data-action="fill-down"]').focus({preventScroll:true}); break;
+    case 'fill-right': updateSheet('horizontal',!get(q).answer?.horizontal); questionEl.querySelector('[data-action="fill-right"]').focus({preventScroll:true}); break;
+    case 'summary': renderSummary(); summaryEl.showModal(); break;
+    case 'close-summary': summaryEl.close(); break;
+    case 'check-all': gradeAll(); break;
+    case 'reset':
+      if(window.confirm('清空这套练习的本地作答和得分？')){
+        records={}; summaryEl.close(); navigate(0);
+      }
+      break;
+  }
+});
+render();
+</script>
+</body>
+</html>
